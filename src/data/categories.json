@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "name": "Electronics",
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "2",
+    "name": "Clothing",
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "3",
+    "name": "Books",
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "4",
+    "name": "Furniture",
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "5",
+    "name": "Toys",
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": "6",
+    "name": "Shoes",
+    "image": "https://via.placeholder.com/150"
+  }
+]
