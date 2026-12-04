@@ -7,9 +7,9 @@ const Stack = createNativeStackNavigator<CartStackParamList>();
 
 const CartStack = () => {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name='cartSummary' component={CartSummaryScreen} />
-      <Stack.Screen name='cartPay' component={CartPayScreen} />
+      <Stack.Screen name='cartPay' component={CartPayScreen} options={{ animation: "slide_from_right", gestureEnabled: true }} />
     </Stack.Navigator>
   );
 };
