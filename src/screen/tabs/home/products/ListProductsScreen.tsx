@@ -3,9 +3,10 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import products from "../../../../data/products.json";
 import useListProducts from "./useListProducts";
 import { styles } from "./ListProductsStyle";
+import { Ionicons } from "@expo/vector-icons";
 
 const ListProductsScreen = () => {
-  const onClickProduct = useListProducts();
+  const { onClickProduct, onClickFilter } = useListProducts();
 
   const totalProducts = `${products.length} ${products.length > 1 ? "productos" : "producto"}`;
 
@@ -13,9 +14,14 @@ const ListProductsScreen = () => {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.header}>
-          <Text style={styles.header_title}>Catálogo</Text>
+          <View>
+            <Text style={styles.header_title}>Catálogo</Text>
+            {products.length > 0 && <Text style={styles.header_title}>{totalProducts}</Text>}
+          </View>
 
-          {products.length > 0 && <Text style={styles.header_title}>{totalProducts}</Text>}
+          <TouchableOpacity onPress={onClickFilter}>
+            <Ionicons name='filter-outline' size={24} color='black' />
+          </TouchableOpacity>
         </View>
 
         <FlatList

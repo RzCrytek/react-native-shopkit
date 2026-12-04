@@ -16,7 +16,11 @@ const useListProducts = () => {
     navigation.navigate("HomeDetail", { productId: product.id });
   };
 
-  return onClickProduct;
+  const onClickFilter = () => {
+    console.log("Filter button clicked");
+  };
+
+  return { onClickProduct, onClickFilter };
 };
 
 export default useListProducts;

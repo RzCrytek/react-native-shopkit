@@ -4,9 +4,12 @@ import theme from "../../../../theme/theme";
 export const styles = StyleSheet.create({
   header: {
     padding: 12,
-    backgroundColor: theme.colors.accent, // background-color color of the header
-    borderBottomLeftRadius: 12, // border-bottom-left-radius of the header
-    borderBottomRightRadius: 12, // border-bottom-right-radius of the header
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    // backgroundColor: theme.colors.accent, // background-color color of the header
+    // borderBottomLeftRadius: 12, // border-bottom-left-radius of the header
+    // borderBottomRightRadius: 12, // border-bottom-right-radius of the header
   },
   header_title: {
     fontSize: 18, // font-size of the header title

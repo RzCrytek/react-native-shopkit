@@ -9,7 +9,7 @@ const HomeStack = () => {
   return (
     <Stack.Navigator screenOptions={{ headerBackTitle: "Volver" }}>
       <Stack.Screen name='HomeList' component={ListProductsScreen} />
-      <Stack.Screen name='HomeDetail' component={DetailProductScreen} />
+      <Stack.Screen name='HomeDetail' component={DetailProductScreen} options={{ headerShown: false }} />
     </Stack.Navigator>
   );
 };

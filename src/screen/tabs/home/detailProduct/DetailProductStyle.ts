@@ -37,4 +37,19 @@ export const style = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
+  imageContainer: {
+    position: "relative",
+    width: "100%",
+    height: 300,
+  },
+  backButton: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    zIndex: 1,
+    backgroundColor: "white",
+    padding: 10,
+    borderRadius: 20,
+    margin: 10,
+  },
 });
