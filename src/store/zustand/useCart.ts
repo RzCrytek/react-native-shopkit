@@ -9,7 +9,7 @@ interface CartState {
   clearCart: () => void;
 }
 
-const useStore = create<CartState>((set) => ({
+const useCartStore = create<CartState>((set) => ({
   cart: [],
   addToCart: (product) => set((state) => ({ cart: [...state.cart, product] })),
   removeFromCart: (productId: string) => {
@@ -25,4 +25,4 @@ const useStore = create<CartState>((set) => ({
   clearCart: () => set({ cart: [] }),
 }));
 
-export default useStore;
+export default useCartStore;
