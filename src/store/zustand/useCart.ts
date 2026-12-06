@@ -1,0 +1,28 @@
+import { create } from "zustand";
+import type { Product } from "../../domain/product";
+
+interface CartState {
+  cart: Product[];
+  addToCart: (product: Product) => void;
+  removeFromCart: (productId: string) => void;
+  updateQuantityCart: (productId: string, quantity: number) => void;
+  clearCart: () => void;
+}
+
+const useStore = create<CartState>((set) => ({
+  cart: [],
+  addToCart: (product) => set((state) => ({ cart: [...state.cart, product] })),
+  removeFromCart: (productId: string) => {
+    return set((state) => ({
+      cart: state.cart.filter(({ id }) => id !== productId),
+    }));
+  },
+  updateQuantityCart: (productId: string, quantity: number) => {
+    return set((state) => ({
+      cart: state.cart.map((product) => (product.id === productId ? { ...product, quantity } : product)),
+    }));
+  },
+  clearCart: () => set({ cart: [] }),
+}));
+
+export default useStore;

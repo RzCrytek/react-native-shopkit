@@ -1,8 +1,15 @@
 import products from "../../../../data/products.json";
 import { Product } from "../../../../domain/product";
+import useStore from "../../../../store/zustand/useCart";
 
 export const useDetailProduct = (id: string) => {
+  const { addToCart } = useStore();
+
   const product = products.find((product) => product.id === id) as Product;
 
-  return product;
+  const handleAddToCart = () => {
+    addToCart(product);
+  };
+
+  return { product, handleAddToCart };
 };

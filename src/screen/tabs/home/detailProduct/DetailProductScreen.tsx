@@ -12,7 +12,7 @@ type DetailRouteProp = NativeStackScreenProps<HomeStackParamList, "HomeDetail">;
 const DetailProductScreen = ({ route }: DetailRouteProp) => {
   const { productId } = route.params;
   const navigation = useNavigation();
-  const product = useDetailProduct(productId);
+  const { product, handleAddToCart } = useDetailProduct(productId);
 
   return (
     <SafeAreaView style={style.safeArea} edges={["top"]}>
@@ -31,7 +31,7 @@ const DetailProductScreen = ({ route }: DetailRouteProp) => {
           <Text style={style.title}>{product.title}</Text>
           <Text style={style.price}>${product.price.toFixed(2)}</Text>
           <Text style={style.description}>{product.description}</Text>
-          <TouchableOpacity style={style.addToCart} onPress={() => console.log("Add to Cart pressed")}>
+          <TouchableOpacity style={style.addToCart} onPress={handleAddToCart}>
             <Text style={style.addToCartText}>Agregar al carrito</Text>
           </TouchableOpacity>
         </View>
