@@ -1,9 +1,13 @@
 import { create } from "zustand";
 import type { Product } from "../../domain/product";
 
+export interface ProductCart extends Product {
+  quantity: number;
+}
+
 interface CartState {
-  cart: Product[];
-  addToCart: (product: Product) => void;
+  cart: ProductCart[];
+  addToCart: (product: ProductCart) => void;
   removeFromCart: (productId: string) => void;
   updateQuantityCart: (productId: string, quantity: number) => void;
   clearCart: () => void;
